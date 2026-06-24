@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coiso Arts — Graphic Designer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#080c14;
+  --paper:#eef2f8;
+  --gold:#4a9eff;
+  --gold2:#7bb8ff;
+  --rust:#1a4fa8;
+  --slate:#0d1a35;
+  --muted:#7a8fa8;
+  --accent:#4a9eff;
+}
+/* Light mode overrides */
+body.light-mode{
+  --ink:#f0f5fc;
+  --paper:#0d1a35;
+  --gold:#1a5fd4;
+  --gold2:#2470e8;
+  --rust:#0a3a8a;
+  --slate:#e0e8f4;
+  --muted:#4a6080;
+  --accent:#1a5fd4;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--paper);
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+}
+/* Custom cursor */
+.cursor{
+  width:12px;height:12px;
+  background:var(--gold);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.15s ease;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9998;
+  transition:all 0.3s ease;
+  opacity:0.6;
+  mix-blend-mode:difference;
+}
+
+/* Noise overlay */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.25;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 3rem;
+  z-index:100;
+  mix-blend-mode:normal;
+}
+nav::after{
+  content:'';position:absolute;bottom:0;left:3rem;right:3rem;
+  height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.3;
+}
+/* Theme toggle button */
+.theme-toggle{
+  width:44px;height:24px;
+  background:rgba(74,158,255,0.15);
+  border:1px solid rgba(74,158,255,0.35);
+  border-radius:12px;
+  cursor:pointer;
+  position:relative;
+  transition:all 0.3s;
+  display:flex;align-items:center;
+  padding:2px;
+}
+.theme-toggle:hover{
+  background:rgba(74,158,255,0.25);
+  border-color:var(--gold);
+}
+.theme-toggle-knob{
+  width:18px;height:18px;
+  background:var(--gold);
+  border-radius:50%;
+  transition:transform 0.3s cubic-bezier(0.77,0,0.175,1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;
+}
+body.light-mode .theme-toggle-knob{transform:translateX(20px)}
+.theme-toggle-icon{
+  position:absolute;
+  font-size:9px;
+  transition:opacity 0.3s;
+}
+.theme-toggle-icon.moon{right:5px;opacity:1}
+.theme-toggle-icon.sun{left:5px;opacity:0}
+body.light-mode .theme-toggle-icon.moon{opacity:0}
+body.light-mode .theme-toggle-icon.sun{opacity:1}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-logo{
+  font-family:'Cairo',sans-serif;
+  font-size:1.4rem;font-weight:900;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  color:var(--muted);font-size:0.8rem;
+  text-decoration:none;letter-spacing:3px;
+  text-transform:uppercase;
+  transition:color 0.3s;
+  font-family:'Cairo',sans-serif;
+}
+.nav-links a:hover{color:var(--paper)}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:8rem 3rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg-text{
+  position:absolute;
+font-family:'Cairo',sans-serif;
+  font-size:22vw;font-weight:900;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(74,158,255,0.07);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:-0.05em;
+  animation:floatText 8s ease-in-out infinite;
+}
+@keyframes floatText{
+  0%,100%{transform:translate(-50%,-50%) translateY(0)}
+  50%{transform:translate(-50%,-50%) translateY(-20px)}
+}
+.hero-tag{
+  font-size:0.7rem;letter-spacing:5px;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  opacity:0;animation:fadeUp 0.8s 0.3s forwards;
+}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--gold)}
+.hero-title{
+ font-family:'Cairo',sans-serif;
+  font-size:clamp(3rem,8vw,7rem);
+  font-weight:900;line-height:0.95;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.8s 0.5s forwards;
+}
+.hero-title em{
+  font-style:normal;
+  color:var(--gold);
+  display:block;
+}
+.hero-subtitle{
+  font-size:1rem;color:var(--muted);
+  max-width:400px;line-height:1.8;
+  margin-bottom:3rem;
+  opacity:0;animation:fadeUp 0.8s 0.7s forwards;
+  font-weight:300;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:1rem;
+  padding:1rem 2.5rem;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  text-decoration:none;
+  font-size:0.75rem;letter-spacing:3px;
+  text-transform:uppercase;
+  transition:all 0.4s;
+  position:relative;overflow:hidden;
+  opacity:0;animation:fadeUp 0.8s 0.9s forwards;
+}
+.hero-cta::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);
+  transform:translateX(-101%);
+  transition:transform 0.4s cubic-bezier(0.77,0,0.175,1);
+}
+.hero-cta:hover::before{transform:translateX(0)}
+.hero-cta:hover{color:var(--ink)}
+.hero-cta span{position:relative;z-index:1}
+.hero-scroll{
+  position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  opacity:0;animation:fadeIn 1s 1.5s forwards;
+}
+.hero-scroll span{font-size:0.6rem;letter-spacing:4px;color:var(--muted)}
+.scroll-line{
+  width:1px;height:60px;
+  background:linear-gradient(var(--gold),transparent);
+  animation:scrollAnim 2s ease-in-out infinite;
+}
+@keyframes scrollAnim{
+  0%{transform:scaleY(0);transform-origin:top}
+  50%{transform:scaleY(1);transform-origin:top}
+  51%{transform:scaleY(1);transform-origin:bottom}
+  100%{transform:scaleY(0);transform-origin:bottom}
+}
+
+/* STATS ROW */
+.stats{
+  display:flex;gap:3rem;
+  padding:3rem;
+  border-top:1px solid rgba(74,158,255,0.1);
+  border-bottom:1px solid rgba(74,158,255,0.1);
+  margin:0;
+}
+.stat{display:flex;flex-direction:column;gap:0.3rem}
+.stat-num{
+font-family:'Cairo',sans-serif;
+  font-size:2.5rem;font-weight:900;color:var(--gold);
+}
+.stat-label{font-size:0.7rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+
+/* SECTION TITLES */
+.section-header{
+  padding:5rem 3rem 3rem;
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.section-label{
+  font-size:0.65rem;letter-spacing:5px;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.section-title{
+font-family:'Cairo',sans-serif;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:900;line-height:1;
+  color:var(--paper);
+}
+.section-title em{font-style:normal;color:var(--gold)}
+.section-num{
+font-family:'Cairo',sans-serif;
+  font-size:6rem;font-weight:900;
+  color:rgba(74,158,255,0.08);
+  line-height:1;
+}
+
+/* PROJECTS GRID */
+#works{padding:0 3rem 5rem}
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5px;
+  background:rgba(74,158,255,0.08);
+}
+.project-card{
+  background:var(--ink);
+  aspect-ratio:4/3;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+}
+.project-card.tall{aspect-ratio:4/5}
+.project-card:first-child{grid-row:span 2;aspect-ratio:unset}
+.project-bg{
+  position:absolute;inset:0;
+  transition:transform 0.6s cubic-bezier(0.77,0,0.175,1);
+}
+.project-card:hover .project-bg{transform:scale(1.05)}
+/* Project backgrounds */
+.p1 .project-bg{background:url('FIP.jpg') center/cover no-repeat;}
+.p2 .project-bg{background:url('APL.jpg') center/cover no-repeat;}
+.p3 .project-bg{background:url('HL.jpg') center/cover no-repeat;}
+.p4 .project-bg{background:url('FSTL.jpg') center/cover no-repeat;}
+/* Geometric overlays in projects */
+.project-geo{
+  position:absolute;inset:0;
+  opacity:0.15;
+  transition:opacity 0.4s;
+}
+.project-card:hover .project-geo{opacity:0.3}
+.p1 .project-geo::before{
+  content:'';position:absolute;
+  width:200px;height:200px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.p1 .project-geo::after{
+  content:'';position:absolute;
+  width:140px;height:140px;
+  border:1px solid var(--gold);
+  top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);
+}
+.p2 .project-geo::before{
+  content:'';position:absolute;
+  width:60%;height:60%;
+  border:1px solid rgba(74,158,255,0.8);
+  top:20%;left:20%;
+}
+.p3 .project-geo::before{
+  content:'';position:absolute;
+  width:0;height:0;
+  border-left:100px solid transparent;
+  border-right:100px solid transparent;
+  border-bottom:170px solid rgba(26,79,168,0.5);
+  top:50%;left:50%;transform:translate(-50%,-60%);
+}
+.p4 .project-geo::before{
+  content:'';position:absolute;
+  width:120px;height:120px;
+  background:rgba(74,158,255,0.2);
+  top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg);
+}
+/* ASML card - new card */
+.p5 .project-bg{background:url('ASML.jpg') center/cover no-repeat;}
+.p5 .project-geo::before{
+  content:'';position:absolute;
+  width:80%;height:80%;
+  border:1px solid rgba(74,158,255,0.5);
+  border-radius:4px;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.p5 .project-geo::after{
+  content:'';position:absolute;
+  width:50%;height:50%;
+  background:rgba(74,158,255,0.08);
+  border:1px solid rgba(74,158,255,0.3);
+  top:50%;left:50%;transform:translate(-50%,-50%) rotate(15deg);
+}
+.project-info{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2rem;
+  background:linear-gradient(transparent,rgba(8,12,20,0.95));
+  transform:translateY(10px);
+  transition:transform 0.4s;
+}
+.project-card:hover .project-info{transform:translateY(0)}
+.project-cat{
+  font-size:0.6rem;letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:0.5rem;
+}
+.project-name{
+font-family:'Cairo',sans-serif;
+  font-size:1.3rem;font-weight:700;color:var(--paper);
+}
+.project-arrow{
+  position:absolute;top:1.5rem;right:1.5rem;
+  width:40px;height:40px;
+  border:1px solid rgba(74,158,255,0.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:scale(0.8);
+  transition:all 0.3s;
+  color:var(--gold);font-size:1.2rem;
+}
+.project-card:hover .project-arrow{opacity:1;transform:scale(1)}
+
+/* ABOUT */
+#about{
+  padding:6rem 3rem;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5rem;
+  align-items:center;
+  border-top:1px solid rgba(74,158,255,0.1);
+}
+.about-visual{
+  position:relative;
+  aspect-ratio:3/4;
+}
+.about-frame{
+  position:absolute;inset:0;
+  border:1px solid rgba(74,158,255,0.2);
+}
+.about-frame-inner{
+  position:absolute;
+  top:20px;left:20px;right:-20px;bottom:-20px;
+  border:1px solid rgba(74,158,255,0.1);
+}
+.about-shape{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.about-shape svg{width:100%;height:100%;opacity:0.6}
+.about-tag-float{
+  position:absolute;
+  bottom:2rem;right:-3rem;
+  background:var(--gold);
+  color:var(--ink);
+  padding:1rem 1.5rem;
+  font-size:0.7rem;letter-spacing:3px;
+  text-transform:uppercase;font-weight:700;
+}
+.about-content{}
+.about-bio{
+  font-size:1.05rem;color:var(--paper);
+  line-height:1.9;margin-bottom:2rem;
+  font-weight:300;
+}
+.about-bio strong{color:var(--gold);font-weight:600}
+
+/* SKILLS */
+.skills-list{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.skill-item{
+  display:flex;flex-direction:column;gap:0.4rem;
+}
+.skill-top{display:flex;justify-content:space-between}
+.skill-name{font-size:0.75rem;letter-spacing:2px;color:var(--paper);text-transform:uppercase}
+.skill-pct{font-size:0.7rem;color:var(--gold)}
+.skill-bar{
+  height:1px;background:rgba(74,158,255,0.15);position:relative;
+}
+.skill-fill{
+  position:absolute;top:0;left:0;height:1px;
+  background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1s cubic-bezier(0.77,0,0.175,1);
+}
+.skill-fill.animated{transform:scaleX(1)}
+
+/* CONTACT */
+#contact{
+  padding:6rem 3rem;
+  border-top:1px solid rgba(74,158,255,0.1);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.contact-left{}
+.contact-big{
+font-family:'Cairo',sans-serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:900;line-height:0.95;
+  margin-bottom:2rem;
+}
+.contact-big em{font-style:normal;color:var(--gold);display:block}
+.contact-desc{
+  color:var(--muted);font-size:0.9rem;line-height:1.8;font-weight:300;
+}
+.contact-links{
+  display:flex;flex-direction:column;gap:1.5rem;
+  margin-top:3rem;
+}
+.contact-link{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 0;
+  border-bottom:1px solid rgba(74,158,255,0.15);
+  text-decoration:none;
+  color:var(--paper);
+  transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.contact-link::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s;
+}
+.contact-link:hover::before{transform:scaleX(1)}
+.contact-link:hover{color:var(--gold)}
+.link-label{font-size:0.7rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.link-value{font-family:'Playfair Display',serif;font-size:1.1rem}
+.link-arrow{font-size:1.2rem;transition:transform 0.3s}
+.contact-link:hover .link-arrow{transform:translate(5px,-5px)}
+
+/* FOOTER */
+footer{
+  padding:2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(74,158,255,0.1);
+}
+.footer-copy{font-size:0.65rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.footer-logo{
+font-family:'Cairo',sans-serif;
+  font-size:1rem;color:var(--gold);letter-spacing:2px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity 0.8s ease,transform 0.8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Stagger children */
+.stagger > *{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.stagger.visible > *:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger.visible > *:nth-child(2){opacity:1;transform:none;transition-delay:0.1s}
+.stagger.visible > *:nth-child(3){opacity:1;transform:none;transition-delay:0.2s}
+.stagger.visible > *:nth-child(4){opacity:1;transform:none;transition-delay:0.3s}
+.stagger.visible > *:nth-child(5){opacity:1;transform:none;transition-delay:0.4s}
+
+/* Marquee */
+.marquee-wrap{
+  overflow:hidden;
+  border-top:1px solid rgba(74,158,255,0.1);
+  border-bottom:1px solid rgba(74,158,255,0.1);
+  padding:1.5rem 0;
+}
+.marquee-track{
+  display:flex;gap:4rem;
+  white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+.marquee-item{
+font-family:'Cairo',sans-serif;
+  font-size:1.1rem;color:var(--muted);
+  letter-spacing:2px;
+  display:flex;align-items:center;gap:4rem;
+}
+.marquee-item::after{content:'✦';color:var(--gold);font-size:0.6rem}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+</style>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-logo">Coiso Arts</div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#works">الأعمال</a>
+      <a href="#about">عني</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="تغيير المظهر" aria-label="تغيير بين الوضع المظلم والفاتح">
+      <div class="theme-toggle-knob"></div>
+      <span class="theme-toggle-icon moon">🌙</span>
+      <span class="theme-toggle-icon sun">☀️</span>
+    </button>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-text">DESIGN</div>
+  <div class="hero-tag">مصمم جرافيك وهوية بصرية</div>
+  <h1 class="hero-title">
+   إصنع<br>
+    <em>هويــات تُذكر</em>
+  </h1>
+  <p class="hero-subtitle">حوّل أفكارك إلى تجارب بصرية تترك أثراً — من العلامة التجارية إلى المطبوعات، كل تصميم يحكي قصة.</p>
+  <a href="#works" class="hero-cta">
+    <span>استعرض أعمالي</span>
+    <span>↓</span>
+  </a>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<div class="stats stagger">
+  <div class="stat">
+    <span class="stat-num">+40</span>
+    <span class="stat-label">مشروع منجز</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">+3</span>
+    <span class="stat-label">سنوات خبرة</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">+25</span>
+    <span class="stat-label">عميل راضٍ</span>
+  </div>
+  <div class="stat">
+   
+  </div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Brand Identity</div>
+    <div class="marquee-item">Visual Design</div>
+    <div class="marquee-item">Logo Design</div>
+    <div class="marquee-item">Print Design</div>
+    <div class="marquee-item">Art Direction</div>
+    <div class="marquee-item">Brand Identity</div>
+    <div class="marquee-item">Visual Design</div>
+    <div class="marquee-item">Logo Design</div>
+    <div class="marquee-item">Print Design</div>
+    <div class="marquee-item">Art Direction</div>
+  </div>
+</div>
+
+<section id="works">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-label">المحفظة الإبداعية</div>
+      <h2 class="section-title">أبرز <em>الأعمال</em></h2>
+    </div>
+    <div class="section-num">01</div>
+  </div>
+  <div class="projects-grid stagger">
+    <div class="project-card p1">
+      <div class="project-bg"></div>
+      <div class="project-geo"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-info">
+        <div class="project-cat">Posters</div>
+        <div class="project-name">بوستر لصفحة أنستغرام </div>
+      </div>
+    </div>
+    <div class="project-card p2">
+      <div class="project-bg"></div>
+      <div class="project-geo"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-info">
+        <div class="project-cat">Brand Design</div>
+        <div class="project-name">هوية بصرية لمحل Gaming & Tech</div>
+      </div>
+    </div>
+    <div class="project-card p3">
+      <div class="project-bg"></div>
+      <div class="project-geo"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-info">
+        <div class="project-cat">Logo Design</div>
+        <div class="project-name">هوية بصرية لصفحة دينية</div>
+      </div>
+    </div>
+    <div class="project-card p4">
+      <div class="project-bg"></div>
+      <div class="project-geo"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-info">
+        <div class="project-cat">Logo Design</div>
+        <div class="project-name">تصميم شعار لكلية جامعة </div>
+      </div>
+    </div>
+    <div class="project-card p5">
+      <div class="project-bg"></div>
+      <div class="project-geo"></div>
+      <div class="project-arrow">↗</div>
+      <div class="project-info">
+        <div class="project-cat">Visual Identity</div>
+        <div class="project-name">تصميم شعار للكشافة الجوية</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-frame"></div>
+    <div class="about-frame-inner"></div>
+    <div class="about-shape">
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="60" width="180" height="280" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.4"/>
+        <circle cx="150" cy="200" r="80" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.3"/>
+        <polygon points="150,80 230,220 70,220" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.2"/>
+        <circle cx="150" cy="200" r="40" fill="#4a9eff" opacity="0.08"/>
+        <line x1="60" y1="200" x2="240" y2="200" stroke="#4a9eff" stroke-width="0.3" opacity="0.3"/>
+        <line x1="150" y1="60" x2="150" y2="340" stroke="#4a9eff" stroke-width="0.3" opacity="0.3"/>
+        <text x="150" y="205" text-anchor="middle" font-family="'Playfair Display',serif" font-size="18" fill="#4a9eff" opacity="0.6">✦</text>
+      </svg>
+    </div>
+    <div class="about-tag-float">CREATIVE DESIGNER</div>
+  </div>
+  <div class="about-content reveal">
+    <div class="section-label">عن المصمم</div>
+    <h2 class="section-title" style="margin-bottom:2rem">من <em>أنا</em></h2>
+    <p class="about-bio">
+     أنا إدريس مصمم غرافيك محترف مختص في <strong>الهوية البصرية والعلامة التجارية</strong>، أؤمن أن كل تصميم جيد هو في الأساس فكرة واضحة يُعبَّر عنها ببراعة.
+    </p>
+    <div class="skills-list" id="skillsList">
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Brand Identity</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Logo Design</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Print & Editorial</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-top"><span class="skill-name">Art Direction</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-left reveal">
+    <h2 class="contact-big">
+      لنصنع<br>
+      <em>شيئا معاً</em>
+    </h2>
+    <p class="contact-desc">هل لديك مشروع في ذهنك؟ أنا هنا لأحوّله إلى واقع بصري يتجاوز توقعاتك.</p>
+  </div>
+  <div class="contact-links reveal">
+    <a href="mailto:idris.artworks@gmail.com" class="contact-link">
+      <div>
+        <div class="link-label">البريد الإلكتروني</div>
+        <div class="link-value">idris.artworks@gmail.com</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="#" class="contact-link">
+      <div>
+        <div class="link-label">Instagram</div>
+        <div class="link-value">@coiso art</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="https://www.behance.net/fellahiidris1" target="_blank" rel="noopener" class="contact-link">
+      <div>
+        <div class="link-label">Behance</div>
+        <div class="link-value">https://www.behance.net/fellahiidris1</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+    <a href="tel:0780063143" class="contact-link">
+      <div>
+        <div class="link-label">الهاتف</div>
+        <div class="link-value">0780063143</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2026 — جميع الحقوق محفوظة</span>
+  <span class="footer-logo">Coiso Art</span>
+</footer>
+
+<script>
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+// Check saved preference
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme === 'light') body.classList.add('light-mode');
+
+themeToggle.addEventListener('click', () => {
+  body.classList.toggle('light-mode');
+  const isLight = body.classList.contains('light-mode');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.transform=`translate(${mx-6}px,${my-6}px)`;
+});
+function lerpRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+  requestAnimationFrame(lerpRing);
+}
+lerpRing();
+document.querySelectorAll('a,.project-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform+=' scale(2)';
+    ring.style.opacity='0';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform=cursor.style.transform.replace(' scale(2)','');
+    ring.style.opacity='0.6';
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Animate skill bars
+      if(e.target.id==='skillsList'||e.target.closest('#about')){
+        document.querySelectorAll('.skill-fill').forEach(f=>f.classList.add('animated'));
+      }
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.reveal,.stagger').forEach(el=>observer.observe(el));
+
+// Parallax on hero bg text
+const bgText = document.querySelector('.hero-bg-text');
+window.addEventListener('scroll',()=>{
+  const y = window.scrollY;
+  if(bgText) bgText.style.transform=`translate(-50%,calc(-50% + ${y*0.2}px))`;
+});
+
+// Stats counter animation
+function animateCount(el, target){
+  let current=0;
+  const step = target/50;
+  const timer = setInterval(()=>{
+    current+=step;
+    if(current>=target){current=target;clearInterval(timer);}
+    const prefix = el.textContent.startsWith('+') ? '+' : '';
+    el.textContent = prefix + Math.floor(current);
+  },30);
+}
+const statsObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.stat-num').forEach(num=>{
+        const text = num.textContent;
+        const val = parseInt(text.replace('+',''));
+        if(text.startsWith('+')) num.textContent='+0'; else num.textContent='0';
+        animateCount(num, val);
+      });
+      statsObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+const statsEl = document.querySelector('.stats');
+if(statsEl) statsObserver.observe(statsEl);
+</script>
